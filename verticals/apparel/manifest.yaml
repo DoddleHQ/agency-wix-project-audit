@@ -1,0 +1,42 @@
+name: apparel
+display_name: "Apparel, footwear and accessories"
+version: 1.0.0
+description: "Optional additions for stores selling clothing, shoes or accessories"
+
+detection:
+  url_patterns: ["/collections/*", "/products/*", "/pages/size*"]
+  schema_types: ["Product", "ProductGroup", "Offer", "ItemList"]
+  query_terms: ["size", "fit", "dress", "shoes", "sale", "returns"]
+  conversion_signals: ["size selector", "add to cart", "wishlist"]
+  confidence_rule: "high when size/fit options + product variants + apparel queries agree"
+
+extra_skills:
+  - ecommerce-pdp
+  - ecommerce-plp
+  - seo-ecommerce
+
+extra_checks:
+  - "Size guide reachable from every PDP; size chart matches the variants sold"
+  - "One image per colour variant; alt text names the product, not just the colour"
+  - "Returns and exchange policy linked from PDP and checkout"
+  - "Fit guidance (model measurements, true-to-size) - never invented"
+  - "Sale vs compare-at price: only where a real former price exists"
+
+extra_sections:
+  - "Size, fit and returns"
+
+extra_tasks:
+  - "Add a size guide and link it from every PDP"
+  - "Align variant images with the colour options"
+  - "Publish a returns policy page and link it from the footer"
+
+extra_page_types:
+  - "size guide"
+  - "care guide"
+  - "lookbook"
+
+extra_measurement:
+  - "add-to-cart rate by size (from analytics export)"
+  - "return reason mix (from Admin orders export, if supplied)"
+
+notes: "Do not state a size chart, fit or return window without the merchant confirming it."

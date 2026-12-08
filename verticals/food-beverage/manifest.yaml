@@ -1,0 +1,42 @@
+name: food-beverage
+display_name: "Food, beverage and consumables"
+version: 1.0.0
+description: "Optional additions for food, drink and perishable-goods stores"
+
+detection:
+  url_patterns: ["/collections/*", "/products/*", "/pages/shipping*"]
+  schema_types: ["Product", "Offer", "Recipe", "Restaurant", "LocalBusiness"]
+  query_terms: ["allergen", "gluten free", "delivery", "shelf life", "cold brew"]
+  conversion_signals: ["local delivery", "subscription", "add to cart"]
+  confidence_rule: "high when allergen/shelf-life data + delivery zones + food queries agree"
+
+extra_skills:
+  - ecommerce-pdp
+  - local-gbp
+  - seo-local
+
+extra_checks:
+  - "Allergen information on every consumable PDP - never inferred"
+  - "Shelf life, storage and expiry stated"
+  - "Shipping zones and cold-chain restrictions for perishables"
+  - "Ingredients and nutrition panels match the label"
+  - "Age-restricted items (alcohol) have a compliant gate"
+
+extra_sections:
+  - "Allergens, storage and shipping limits"
+
+extra_tasks:
+  - "Add an allergen block to every consumable PDP"
+  - "Publish cold-chain and delivery-zone rules"
+  - "Gate age-restricted products"
+
+extra_page_types:
+  - "allergen guide"
+  - "storage and serving guide"
+  - "delivery zones"
+
+extra_measurement:
+  - "repeat-purchase rate (Admin orders export)"
+  - "delivery-zone conversion (analytics export)"
+
+notes: "Allergen and age claims are regulated - only restate what the merchant's label says."

@@ -1,0 +1,42 @@
+name: beauty
+display_name: "Beauty, cosmetics and personal care"
+version: 1.0.0
+description: "Optional additions for skincare, cosmetics and personal-care stores"
+
+detection:
+  url_patterns: ["/collections/*", "/products/*", "/pages/ingredients*"]
+  schema_types: ["Product", "Offer", "AggregateRating", "FAQPage"]
+  query_terms: ["ingredients", "skincare", "serum", "shade", "sensitive skin"]
+  conversion_signals: ["shade selector", "quiz", "add to cart", "subscribe"]
+  confidence_rule: "high when ingredient lists + shades or routines + cosmetics queries agree"
+
+extra_skills:
+  - ecommerce-pdp
+  - social-instagram
+  - social-tiktok
+
+extra_checks:
+  - "INGREDIENT list on the PDP; claims (cruelty-free, SPF, dermatologist-tested) only when substantiated"
+  - "Shade or skin-type selection reflects real variants"
+  - "Expiry / period-after-opening where applicable"
+  - "Patch-test and warning language where the product requires it"
+  - "UGC and before/after images carry consent and are not edited to mislead"
+
+extra_sections:
+  - "Claims, ingredients and compliance"
+
+extra_tasks:
+  - "Publish full ingredient lists and remove unsubstantiated claims"
+  - "Add a shade finder that maps to real variants"
+  - "Set a UGC consent and repost policy"
+
+extra_page_types:
+  - "ingredient glossary"
+  - "routine builder"
+  - "shade guide"
+
+extra_measurement:
+  - "repeat-purchase rate (Admin orders export)"
+  - "PDP add-to-cart by shade (analytics export)"
+
+notes: "Cosmetics claims are regulated in many markets - mark any unverified claim and never invent one."

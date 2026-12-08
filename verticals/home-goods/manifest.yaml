@@ -1,0 +1,42 @@
+name: home-goods
+display_name: "Home goods, furniture and decor"
+version: 1.0.0
+description: "Optional additions for furniture, decor and houseware stores"
+
+detection:
+  url_patterns: ["/collections/*", "/products/*", "/pages/shipping*"]
+  schema_types: ["Product", "Offer", "ItemList", "BreadcrumbList"]
+  query_terms: ["dimensions", "shipping", "material", "assembly", "colour"]
+  conversion_signals: ["room view", "add to cart", "delivery estimator"]
+  confidence_rule: "high when dimensions/materials + shipping info + home queries agree"
+
+extra_skills:
+  - ecommerce-pdp
+  - ecommerce-plp
+  - local-pages
+
+extra_checks:
+  - "Dimensions, weight, materials and care on the PDP"
+  - "Shipping lead time and damage/return policy stated before checkout"
+  - "Room/lifestyle images plus at least one true product image"
+  - "Assembly requirement and included parts stated"
+  - "Oversized-item delivery restrictions by region"
+
+extra_sections:
+  - "Delivery, assembly and returns"
+
+extra_tasks:
+  - "Add a dimensions and materials block to every PDP"
+  - "Publish a delivery estimator and damage policy"
+  - "Separate lifestyle imagery from product-truth imagery"
+
+extra_page_types:
+  - "room inspiration"
+  - "care and materials guide"
+  - "delivery guide"
+
+extra_measurement:
+  - "damaged-item rate (Admin orders export)"
+  - "PDP view-to-add-to-cart by collection"
+
+notes: "Never publish a lead time or dimension the merchant has not confirmed."

@@ -1,0 +1,20 @@
+name: _TEMPLATE
+display_name: "Industry / vertical name"
+version: 1.0.0
+description: "One-line scope of this vertical pack"
+
+detection:
+  url_patterns: ["/example/*"]
+  schema_types: ["Product", "Service", "Organization"]
+  query_terms: ["price", "near me"]
+  conversion_signals: ["enquiry form", "checkout"]
+  confidence_rule: "high when >=3 signal groups agree; medium for 2; otherwise general"
+
+extra_skills: []
+extra_checks: []
+extra_sections: []
+extra_tasks: []
+extra_page_types: []
+extra_measurement: []
+
+notes: "List vertical-specific constraints here, e.g. regulated claims or seasonality."

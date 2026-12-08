@@ -1,0 +1,41 @@
+name: subscription
+display_name: "Subscription and membership commerce"
+version: 1.0.0
+description: "Optional additions for recurring plans, memberships and boxes"
+
+detection:
+  url_patterns: ["/products/*", "/collections/*", "/pages/subscribe*", "/account/*"]
+  schema_types: ["Product", "Offer", "Organization"]
+  query_terms: ["subscription", "monthly", "membership", "renew", "cancel"]
+  conversion_signals: ["subscribe and save", "recurring plan", "manage subscription"]
+  confidence_rule: "high when recurring plan options + account portal + subscription queries agree"
+
+extra_skills:
+  - ecommerce-revenue
+  - ecommerce-checkout
+
+extra_checks:
+  - "Recurring plan terms, price and frequency are stated before checkout"
+  - "Cancellation and pause paths are findable - not dark patterns"
+  - "Failed-payment (dunning) emails and retry policy exist"
+  - "Trial terms and when the first charge happens are explicit"
+  - "Discounts do not stack into a price below cost"
+
+extra_sections:
+  - "Recurring billing and retention"
+
+extra_tasks:
+  - "Publish a plain-language subscription terms page"
+  - "Add a pause option and a visible cancel link"
+  - "Review dunning copy and retry schedule"
+
+extra_page_types:
+  - "how subscriptions work"
+  - "manage my plan"
+  - "gift subscription"
+
+extra_measurement:
+  - "monthly churn (Admin orders/analytics export)"
+  - "failed-payment recovery rate"
+
+notes: "Recurring billing is regulated - do not advise on renewals without the merchant's terms."

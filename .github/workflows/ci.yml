@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Toolkits and skills
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --quiet pytest
+      - name: Toolkit smoke
+        run: |
+          python3 scripts/dbuilder --version
+          python3 scripts/dseo doctor
+          python3 scripts/dsocial doctor
+      - name: Sitebuilder toolkit tests
+        run: python3 -m pytest tests -q
+      - name: Check relative links
+        run: python3 scripts/check-links.py

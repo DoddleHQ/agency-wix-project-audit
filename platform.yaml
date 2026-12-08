@@ -1,0 +1,36 @@
+name: wix
+display_name: "Wix / Wix Studio"
+version: 1.0.0
+description: "Platform additions for Wix and Wix Studio sites"
+
+detection:
+  headers: ["x-wix-request-id"]
+  html_markers: ["parastorage.com", "wixstatic.com", "wix-code", "wix-image", "wix-warmup-data"]
+  confidence_rule: "high when a header or >=2 markers match; confirm with the Wix MCP or admin login"
+
+mcp:
+  server: "https://mcp.wix.com/mcp"
+  transports: ["http", "sse"]
+  auth: "Wix account OAuth, or API key + wix-account-id header"
+  read_tools: ["ListWixSites", "CallWixSiteAPI"]
+  write_tools: ["ManageWixSite"]
+  site_mcp: "built into every Wix site (visitor-facing, read-only); WebMCP is the in-browser layer"
+
+extra_skills: [seo-technical, geo-audit, local-gbp]
+extra_checks:
+  - "Per-page SEO title/description vs what is rendered"
+  - "Hidden pages vs navigated pages; redirect map"
+  - "Wix Stores product data (variants, images, descriptions)"
+  - "Blog pagination and tag archives"
+  - "Third-party scripts and duplicate analytics tags"
+  - "Wix Analytics, GA4 and GSC aligned to the same window"
+extra_sections: ["Wix platform settings", "Commerce (Wix Stores)"]
+extra_tasks:
+  - "Fix duplicate or missing meta descriptions across templates"
+  - "Consolidate hidden/duplicate pages"
+  - "Rebuild product descriptions that are empty or boilerplate"
+extra_measurement:
+  - "organic sessions by landing page (GA4 export)"
+  - "product add-to-cart rate (Wix Analytics export)"
+
+notes: "ManageWixSite can create and publish sites - never call it in an audit."

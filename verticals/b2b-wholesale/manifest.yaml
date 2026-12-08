@@ -1,0 +1,41 @@
+name: b2b-wholesale
+display_name: "B2B and wholesale"
+version: 1.0.0
+description: "Optional additions for trade accounts, MOQ and tiered pricing"
+
+detection:
+  url_patterns: ["/pages/wholesale*", "/collections/*", "/account/*"]
+  schema_types: ["Product", "Offer", "Organization"]
+  query_terms: ["wholesale", "bulk", "trade", "MOQ", "reseller"]
+  conversion_signals: ["login for price", "request quote", "company name field"]
+  confidence_rule: "high when account gating + wholesale pages + trade queries agree"
+
+extra_skills:
+  - ecommerce-checkout
+  - ecommerce-revenue
+
+extra_checks:
+  - "Wholesale application and approval path is clear"
+  - "MOQ, tier pricing and tax display are consistent on every page"
+  - "Gated prices do not leak into public product feeds or schema"
+  - "Net-terms and invoicing policy stated"
+  - "Company account fields match what sales actually needs"
+
+extra_sections:
+  - "Wholesale account and pricing"
+
+extra_tasks:
+  - "Publish an MOQ and tier-pricing table"
+  - "Keep gated prices out of /products.json and JSON-LD"
+  - "Document the trade application SLA"
+
+extra_page_types:
+  - "wholesale landing"
+  - "line sheet"
+  - "terms and credit policy"
+
+extra_measurement:
+  - "approved accounts vs applications (Admin customers export)"
+  - "average order value by tier"
+
+notes: "Gated pricing must be verified in the public feed, not assumed."
