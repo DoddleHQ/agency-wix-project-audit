@@ -2,35 +2,58 @@ name: wix
 display_name: "Wix / Wix Studio"
 version: 1.0.0
 description: "Platform additions for Wix and Wix Studio sites"
-
 detection:
-  headers: ["x-wix-request-id"]
-  html_markers: ["parastorage.com", "wixstatic.com", "wix-code", "wix-image", "wix-warmup-data"]
+  url_patterns: ["/_functions/", "/site/*", "wixsite.com"]
+  response_headers: ["x-wix-request-id", "server: wix"]
+  html_markers: ["wix", "static.wixstatic.com", "data-mesh-id", "parastorage.com", "wixstatic.com", "wix-code", "wix-image", "wix-warmup-data"]
+  script_markers: ["static.wixstatic.com", "wix-code-engine"]
+  schema_types: ["WebSite", "Organization", "LocalBusiness"]
   confidence_rule: "high when a header or >=2 markers match; confirm with the Wix MCP or admin login"
-
+  headers: ["x-wix-request-id"]
 mcp:
-  server: "https://mcp.wix.com/mcp"
+  server: https://mcp.wix.com/mcp
   transports: ["http", "sse"]
   auth: "Wix account OAuth, or API key + wix-account-id header"
   read_tools: ["ListWixSites", "CallWixSiteAPI"]
   write_tools: ["ManageWixSite"]
   site_mcp: "built into every Wix site (visitor-facing, read-only); WebMCP is the in-browser layer"
-
-extra_skills: [seo-technical, geo-audit, local-gbp]
+extra_skills:
+  - seo-technical
+  - seo-onpage
+  - geo-schema
+  - geo-audit
+  - local-gbp
 extra_checks:
+  - "SEO settings in the platform: page titles, meta descriptions, URL slugs"
+  - "Custom-code and app footprint: unused scripts, third-party embeds, page weight"
+  - "Redirect rules and canonical handling available in the platform settings"
+  - "Mobile rendering and field-data gaps for hosted pages"
+  - "Structured data emitted by the platform vs custom JSON-LD duplication"
   - "Per-page SEO title/description vs what is rendered"
   - "Hidden pages vs navigated pages; redirect map"
   - "Wix Stores product data (variants, images, descriptions)"
   - "Blog pagination and tag archives"
   - "Third-party scripts and duplicate analytics tags"
   - "Wix Analytics, GA4 and GSC aligned to the same window"
-extra_sections: ["Wix platform settings", "Commerce (Wix Stores)"]
+extra_sections:
+  - "Hosted-platform SEO settings"
+  - Wix platform settings
+  - Commerce (Wix Stores)
 extra_tasks:
+  - "Correct page-level SEO settings for the highest-impression URLs"
+  - "Remove unused custom code/apps and re-measure mobile lab metrics"
+  - "Verify redirects and canonicals in platform settings"
   - "Fix duplicate or missing meta descriptions across templates"
   - "Consolidate hidden/duplicate pages"
   - "Rebuild product descriptions that are empty or boilerplate"
+extra_page_types:
+  - "hosted page"
+  - "collection/item page"
+  - "booking or contact page"
 extra_measurement:
+  - "mobile lab LCP/TTI after app cleanup"
+  - "indexed page count vs site map"
   - "organic sessions by landing page (GA4 export)"
   - "product add-to-cart rate (Wix Analytics export)"
-
-notes: "ManageWixSite can create and publish sites - never call it in an audit."
+upstream_pack: null
+notes: "Some settings require platform access; mark them not available rather than guessing. ManageWixSite can create and publish sites - never call it in an audit."
