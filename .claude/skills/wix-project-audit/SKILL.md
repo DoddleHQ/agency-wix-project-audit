@@ -88,6 +88,15 @@ Do not edit it during execution.
 Agents may move work to VERIFY; **only QA moves to DONE**, with a changelog row.
 
 ### Phase 5 - Content/social workstream
+
+**Coverage before prioritisation.** Build `content/00-COVERAGE-LEDGER.csv` from the full
+offering inventory (every product/service, from the catalog, sitemap, export or the client's
+list): one row per item with `name,status,target,reason,priority`, where status is `dedicated` or
+`merged` (a `merged` item needs a target page). There is no "excluded": if it is still sold, it
+maps to a page. Verify with `python3 scripts/dseo coverage <inventory> content/00-COVERAGE-LEDGER.csv`
+and do not write the editorial calendar until it passes. Priority orders the calendar; it never
+removes a row.
+
 `content/` strategy, website content plan, editorial calendar, social plan and calendar
 (`dsocial calendar`), GBP plan if local.
 
